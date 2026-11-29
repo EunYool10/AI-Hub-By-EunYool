@@ -43,6 +43,8 @@ const BOOKMARK_OWNER_KEY = 'aiBookmarksOwner';
 // Last tools opened in the detail window, newest first (this browser only).
 const RECENT_KEY = 'aiRecentTools';
 const RECENT_LIMIT = 8;
+// The directory shows this many cards at first, then more with each '더 보기' (divides into 2, 3 and 4 columns).
+const TOOLS_PAGE_SIZE = 24;
 
 // Tools added in this browser before the categories were renamed keep showing up under the new names.
 const withCurrentCategory = (tool: AITool): AITool => ({ ...tool, category: currentCategory(tool.category) });
@@ -159,6 +161,9 @@ export default function App() {
   const [selectedPrice, setSelectedPrice] = useState('all');
   const [selectedSort, setSelectedSort] = useState('default');
   const [showBookmarksOnly, setShowBookmarksOnly] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(TOOLS_PAGE_SIZE);
+  // A new search or filter starts again from the first page.
+  useEffect(() => setVisibleCount(TOOLS_PAGE_SIZE), [searchQuery, selectedCategory, selectedPrice, selectedSort, showBookmarksOnly]);
 
   // Toast state
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -752,7 +757,7 @@ export default function App() {
 
             <div className="min-w-0">
               {/* Mobile / tablet category chips (sticky under the header) */}
-              <div className="lg:hidden sticky top-16 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 py-2.5 mb-5 bg-bg/85 backdrop-blur-xl border-b border-line">
+              <div className="lg:hidden sticky top-16 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 mb-5 bg-bg border-b border-line">
                 <CategoryChips
                   activeCategory={selectedCategory}
                   onSelectCategory={handleSelectCategory}
@@ -816,7 +821,7 @@ export default function App() {
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3 sm:gap-4 items-stretch">
-                    {filteredTools.map((tool, index) => (
+                    {filteredTools.slice(0, visibleCount).map((tool, index) => (
                       <AICard
                         key={tool.id}
                         tool={tool}
@@ -834,6 +839,15 @@ export default function App() {
                     ))}
                   </div>
                 )}
+                {filteredTools.length > visibleCount && (
+                  <div className="mt-6 flex justify-center">
+                    <Button variant="secondary" onClick={() => setVisibleCount((n) => n + TOOLS_PAGE_SIZE)}>
+                      {lang === 'ko'
+                        ? `더 보기 (${filteredTools.length - visibleCount}개 남음)`
+                        : `Show more (${filteredTools.length - visibleCount} left)`}
+                    </Button>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -847,7 +861,7 @@ export default function App() {
         aria-label={lang === 'ko' ? '맨 위로' : 'Back to top'}
         title={lang === 'ko' ? '맨 위로' : 'Back to top'}
         tabIndex={showBackTop ? 0 : -1}
-        className={`fixed right-5 sm:right-7 bottom-5 sm:bottom-7 z-[80] w-11 h-11 rounded-full border border-line bg-surface/90 backdrop-blur text-fg-2 hover:text-fg hover:border-line-strong shadow-card flex items-center justify-center transition-all duration-200 ${
+        className={`fixed right-5 sm:right-7 bottom-5 sm:bottom-7 z-[80] w-11 h-11 rounded-lg border border-line bg-surface/90 backdrop-blur text-fg-2 hover:text-fg hover:border-line-strong shadow-card flex items-center justify-center transition-all duration-200 ${
           showBackTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'
         }`}
       >

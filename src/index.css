@@ -33,27 +33,34 @@
   --shadow-pop: var(--c-shadow-pop);
 }
 
-/* Dark (default) */
+/* Corners stay small and square-ish: panels 10px, controls 8px */
+@theme {
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
+  --radius-3xl: 0.75rem;
+}
+
+/* Dark (light is the default theme; this block is also the no-attribute fallback) */
 :root,
 html[data-theme="dark"],
 html[data-theme="rainbow"] {
   color-scheme: dark;
-  --c-bg: #0a0a0d;
-  --c-surface: #121217;
-  --c-surface-2: #19191f;
-  --c-surface-3: #23232b;
+  --c-bg: #111214;
+  --c-surface: #18191c;
+  --c-surface-2: #1e2024;
+  --c-surface-3: #272a2f;
   --c-inset: rgb(0 0 0 / 0.28);
-  --c-line: #25252d;
-  --c-line-strong: #34343e;
-  --c-fg: #ededf1;
-  --c-fg-2: #c4c4ce;
-  --c-muted: #9696a3;
-  --c-subtle: #6c6c79;
-  --c-accent: #7166ff;
-  --c-accent-hover: #6155f2;
+  --c-line: #2a2d32;
+  --c-line-strong: #383c42;
+  --c-fg: #eceef0;
+  --c-fg-2: #c4c8ce;
+  --c-muted: #9aa1aa;
+  --c-subtle: #6f7680;
+  --c-accent: #4c8dff;
+  --c-accent-hover: #3b7cf0;
   --c-accent-fg: #ffffff;
-  --c-brand: #a8a1ff;
-  --c-mint: #34d3b0;
+  --c-brand: #8db4ff;
+  --c-mint: #3fcf8e;
   --c-danger: #f87171;
   --c-warn: #fbbf24;
   --c-shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
@@ -63,25 +70,25 @@ html[data-theme="rainbow"] {
 /* Light */
 html[data-theme="light"] {
   color-scheme: light;
-  --c-bg: #f6f6f8;
+  --c-bg: #f7f8fa;
   --c-surface: #ffffff;
-  --c-surface-2: #f2f2f5;
-  --c-surface-3: #e8e8ed;
-  --c-inset: rgb(20 20 40 / 0.04);
-  --c-line: #e4e4ea;
-  --c-line-strong: #d3d3db;
-  --c-fg: #17171c;
-  --c-fg-2: #3d3d48;
-  --c-muted: #686875;
-  --c-subtle: #92929e;
-  --c-accent: #5b4cf0;
-  --c-accent-hover: #4a3bdc;
+  --c-surface-2: #f2f4f6;
+  --c-surface-3: #e9ecef;
+  --c-inset: rgb(20 30 40 / 0.04);
+  --c-line: #e5e8eb;
+  --c-line-strong: #d1d6db;
+  --c-fg: #191f28;
+  --c-fg-2: #333d4b;
+  --c-muted: #6b7684;
+  --c-subtle: #8b95a1;
+  --c-accent: #1f63e0;
+  --c-accent-hover: #1a55c2;
   --c-accent-fg: #ffffff;
-  --c-brand: #4f3fe0;
-  --c-mint: #0b8a73;
+  --c-brand: #1f63e0;
+  --c-mint: #13854e;
   --c-danger: #dc2626;
   --c-warn: #b45309;
-  --c-shadow-card: 0 1px 2px rgb(16 16 32 / 0.05), 0 8px 24px -12px rgb(16 16 32 / 0.12);
+  --c-shadow-card: 0 1px 2px rgb(16 24 32 / 0.05), 0 6px 16px -10px rgb(16 24 32 / 0.12);
   --c-shadow-pop: 0 24px 64px -16px rgb(16 16 32 / 0.25), 0 0 0 1px rgb(16 16 32 / 0.04);
 
   /* Light tints of the Tailwind palette (amber-300, rose-400 …) were tuned

@@ -72,26 +72,27 @@ export interface CategoryVisual {
   tint: string;
 }
 
+// One neutral colour for every field (the accent is kept for what is selected).
 // Full class strings are spelled out so Tailwind can see them.
 const VISUALS: Record<string, CategoryVisual> = {
-  '전체': { Icon: LayoutGrid, text: 'text-brand', tint: 'bg-accent/12' },
-  'AI 챗봇': { Icon: MessagesSquare, text: 'text-amber-400', tint: 'bg-amber-400/12' },
-  '검색·리서치': { Icon: Search, text: 'text-cyan-400', tint: 'bg-cyan-400/12' },
-  '문서·발표': { Icon: Presentation, text: 'text-orange-400', tint: 'bg-orange-400/12' },
-  '이미지 생성': { Icon: Image, text: 'text-pink-400', tint: 'bg-pink-400/12' },
-  '디자인·3D': { Icon: Shapes, text: 'text-fuchsia-400', tint: 'bg-fuchsia-400/12' },
-  '영상 제작': { Icon: Clapperboard, text: 'text-rose-400', tint: 'bg-rose-400/12' },
-  'AI 음성': { Icon: AudioLines, text: 'text-yellow-400', tint: 'bg-yellow-400/12' },
-  '음악 생성': { Icon: Music, text: 'text-red-400', tint: 'bg-red-400/12' },
-  '번역·외국어': { Icon: Languages, text: 'text-sky-400', tint: 'bg-sky-400/12' },
-  '교육·튜터': { Icon: GraduationCap, text: 'text-teal-400', tint: 'bg-teal-400/12' },
-  '개발·코딩': { Icon: Code2, text: 'text-emerald-400', tint: 'bg-emerald-400/12' },
-  '앱·웹 만들기': { Icon: AppWindow, text: 'text-lime-400', tint: 'bg-lime-400/12' },
-  '업무·생산성': { Icon: Briefcase, text: 'text-blue-400', tint: 'bg-blue-400/12' },
-  '마케팅': { Icon: Megaphone, text: 'text-violet-400', tint: 'bg-violet-400/12' },
-  '에이전트·자동화': { Icon: Bot, text: 'text-indigo-400', tint: 'bg-indigo-400/12' },
-  '금융·투자': { Icon: TrendingUp, text: 'text-green-400', tint: 'bg-green-400/12' },
-  '법률': { Icon: Scale, text: 'text-purple-400', tint: 'bg-purple-400/12' },
+  '전체': { Icon: LayoutGrid, text: 'text-muted', tint: 'bg-fg/[0.05]' },
+  'AI 챗봇': { Icon: MessagesSquare, text: 'text-muted', tint: 'bg-fg/[0.05]' },
+  '검색·리서치': { Icon: Search, text: 'text-muted', tint: 'bg-fg/[0.05]' },
+  '문서·발표': { Icon: Presentation, text: 'text-muted', tint: 'bg-fg/[0.05]' },
+  '이미지 생성': { Icon: Image, text: 'text-muted', tint: 'bg-fg/[0.05]' },
+  '디자인·3D': { Icon: Shapes, text: 'text-muted', tint: 'bg-fg/[0.05]' },
+  '영상 제작': { Icon: Clapperboard, text: 'text-muted', tint: 'bg-fg/[0.05]' },
+  'AI 음성': { Icon: AudioLines, text: 'text-muted', tint: 'bg-fg/[0.05]' },
+  '음악 생성': { Icon: Music, text: 'text-muted', tint: 'bg-fg/[0.05]' },
+  '번역·외국어': { Icon: Languages, text: 'text-muted', tint: 'bg-fg/[0.05]' },
+  '교육·튜터': { Icon: GraduationCap, text: 'text-muted', tint: 'bg-fg/[0.05]' },
+  '개발·코딩': { Icon: Code2, text: 'text-muted', tint: 'bg-fg/[0.05]' },
+  '앱·웹 만들기': { Icon: AppWindow, text: 'text-muted', tint: 'bg-fg/[0.05]' },
+  '업무·생산성': { Icon: Briefcase, text: 'text-muted', tint: 'bg-fg/[0.05]' },
+  '마케팅': { Icon: Megaphone, text: 'text-muted', tint: 'bg-fg/[0.05]' },
+  '에이전트·자동화': { Icon: Bot, text: 'text-muted', tint: 'bg-fg/[0.05]' },
+  '금융·투자': { Icon: TrendingUp, text: 'text-muted', tint: 'bg-fg/[0.05]' },
+  '법률': { Icon: Scale, text: 'text-muted', tint: 'bg-fg/[0.05]' },
 };
 
 export function getCategoryVisual(category: string): CategoryVisual {

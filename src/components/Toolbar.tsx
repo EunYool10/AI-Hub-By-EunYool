@@ -1,7 +1,6 @@
 import React from 'react';
 import { ChevronDown, Dices, Star, X, RotateCcw, Search } from 'lucide-react';
 import { Category } from '../types';
-import { getCategoryVisual } from '../lib/categories';
 import { getCategoryLabel, CATEGORY_TRANSLATIONS, Language } from '../lib/translations';
 import { cn } from '../lib/cn';
 
@@ -48,7 +47,6 @@ export const Toolbar: React.FC<ToolbarProps> = ({
   onResetAll,
 }) => {
   const isKo = lang === 'ko';
-  const { Icon, text, tint } = getCategoryVisual(selectedCategory);
   const query = searchQuery.trim();
 
   const title = showBookmarksOnly
@@ -76,8 +74,8 @@ export const Toolbar: React.FC<ToolbarProps> = ({
   const priceLabel = PRICE_OPTIONS.find((o) => o.value === selectedPrice);
 
   const filterChip =
-    'inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-fg/[0.06] border border-line text-xs font-medium text-fg-2';
-  const chipX = 'w-5 h-5 inline-flex items-center justify-center rounded-full text-subtle hover:text-fg hover:bg-fg/[0.1]';
+    'inline-flex items-center gap-1 h-8 pl-2.5 pr-1 rounded-md bg-surface border border-line text-xs font-medium text-fg-2';
+  const chipX = 'w-6 h-6 inline-flex items-center justify-center rounded text-subtle hover:text-fg hover:bg-fg/[0.08]';
 
   return (
     <div className="space-y-4">
@@ -85,18 +83,11 @@ export const Toolbar: React.FC<ToolbarProps> = ({
         {/* Title */}
         <div className="min-w-0">
           <div className="flex items-center gap-3">
-            <span className={cn('w-10 h-10 rounded-xl flex items-center justify-center shrink-0', showBookmarksOnly ? 'bg-amber-400/12' : tint)}>
-              {showBookmarksOnly ? (
-                <Star className="w-5 h-5 text-amber-400 fill-amber-400" />
-              ) : (
-                <Icon className={cn('w-5 h-5', text)} />
-              )}
-            </span>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-fg break-keep">{title}</h2>
                 <span
-                  className="inline-flex items-center h-6 px-2 rounded-md bg-fg/[0.07] text-xs font-semibold tabular-nums text-muted"
+                  className="text-sm font-semibold tabular-nums text-subtle"
                   aria-label={isKo ? `${resultCount}개` : `${resultCount} results`}
                 >
                   {resultCount}
@@ -164,7 +155,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
             onClick={onOpenRandomModal}
             className="shrink-0 inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl border border-line bg-surface-2 text-sm font-medium text-fg-2 hover:text-fg hover:border-line-strong transition-colors"
           >
-            <Dices className="w-4 h-4 text-mint" />
+            <Dices className="w-4 h-4 text-muted" />
             {isKo ? '랜덤 뽑기' : 'Random'}
           </button>
         </div>
@@ -210,7 +201,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
           <button
             type="button"
             onClick={onResetAll}
-            className="inline-flex items-center gap-1 h-7 px-2 rounded-full text-xs font-semibold text-brand hover:bg-accent/10 transition-colors"
+            className="inline-flex items-center gap-1 h-8 px-2 rounded-md text-xs font-semibold text-brand hover:bg-accent/10 transition-colors"
           >
             <RotateCcw className="w-3 h-3" />
             {isKo ? '모두 초기화' : 'Reset all'}

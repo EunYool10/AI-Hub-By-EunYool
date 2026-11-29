@@ -167,7 +167,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   };
 
   const chip =
-    'inline-flex items-center gap-1.5 h-8 pl-3 pr-2 rounded-full border border-line bg-surface-2 text-sm text-fg-2 hover:text-fg hover:border-line-strong transition-colors';
+    'inline-flex items-center gap-1.5 h-8 pl-3 pr-2 rounded-md border border-line bg-surface-2 text-sm text-fg-2 hover:text-fg hover:border-line-strong transition-colors';
   const row = (active: boolean) =>
     cn('w-full flex items-center gap-3 px-3 rounded-lg text-sm text-left transition-colors', active ? 'bg-fg/[0.06] text-fg' : 'text-fg-2');
 

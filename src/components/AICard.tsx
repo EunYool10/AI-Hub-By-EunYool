@@ -1,13 +1,12 @@
 import React from 'react';
 import { Star, Trash2, ArrowUpRight } from 'lucide-react';
 import { AITool } from '../types';
-import { BADGES } from '../data/aiToolsData';
 import { getCategoryLabel, getToolDescription, Language } from '../lib/translations';
 import { getCategoryVisual } from '../lib/categories';
 import { getToolFeatureTags } from '../lib/toolTags';
 import { cn } from '../lib/cn';
 import { AIFavicon } from './AIFavicon';
-import { PriceBadge, ToolBadge } from './ui/Badges';
+import { PriceBadge } from './ui/Badges';
 
 interface AICardProps {
   tool: AITool;
@@ -31,13 +30,12 @@ export const AICard: React.FC<AICardProps> = ({
   const isKo = lang === 'ko';
   const description = getToolDescription(tool, lang);
   const featureTags = getToolFeatureTags(tool, lang);
-  const badge = BADGES[tool.id];
   const { Icon, text } = getCategoryVisual(tool.category);
 
   return (
     <article
       data-tool-card
-      className="group relative flex flex-col h-full p-5 rounded-2xl border border-line bg-surface transition-[transform,border-color,box-shadow,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-line-strong hover:shadow-card animate-in fade-in slide-in-from-bottom-2"
+      className="group relative flex flex-col h-full p-5 rounded-2xl border border-line bg-surface transition-[border-color,box-shadow] duration-150 hover:border-line-strong hover:shadow-card animate-in fade-in slide-in-from-bottom-2"
       style={{ animationDelay: `${Math.min(index, 12) * 25}ms` }}
     >
       <div className="flex items-start gap-3.5">
@@ -61,7 +59,6 @@ export const AICard: React.FC<AICardProps> = ({
                 <span className="sr-only">{isKo ? ' 자세히 보기' : ' — view details'}</span>
               </button>
             </h3>
-            {badge && <ToolBadge badge={badge} lang={lang} />}
           </div>
           <p className="mt-1 flex items-start gap-1.5 text-xs text-muted min-w-0">
             <Icon className={cn('w-3.5 h-3.5 shrink-0 mt-px', text)} aria-hidden="true" />

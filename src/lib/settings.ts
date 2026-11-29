@@ -22,7 +22,7 @@ export interface UserSettings {
 
 export const DEFAULT_SETTINGS: UserSettings = {
   language: 'ko',
-  theme: 'dark',
+  theme: 'light',
   tts: {
     enabled: true,
     voice: '',
@@ -42,7 +42,7 @@ export const applyTheme = (theme: ThemeMode): void => {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
 
-  let effectiveTheme: 'dark' | 'light' = 'dark';
+  let effectiveTheme: 'dark' | 'light' = 'light';
   if (theme === 'system') {
     const isDark = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     effectiveTheme = isDark ? 'dark' : 'light';
@@ -57,7 +57,7 @@ export const applyTheme = (theme: ThemeMode): void => {
 
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   if (themeColorMeta) {
-    themeColorMeta.setAttribute('content', effectiveTheme === 'light' ? '#f6f6f8' : '#0a0a0d');
+    themeColorMeta.setAttribute('content', effectiveTheme === 'light' ? '#f7f8fa' : '#111214');
   }
 };
 

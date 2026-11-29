@@ -17,7 +17,7 @@ interface CategoryNavProps {
   onOpenRandomModal: () => void;
 }
 
-const sectionLabel = 'px-3 mb-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-subtle';
+const sectionLabel = 'px-3 mb-1.5 text-xs font-semibold text-subtle';
 
 /** Desktop: sticky sidebar listing every category with live counts. */
 export const CategorySidebar: React.FC<CategoryNavProps> = ({
@@ -52,7 +52,7 @@ export const CategorySidebar: React.FC<CategoryNavProps> = ({
                   )}
                 >
                   {isActive && <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-accent" aria-hidden="true" />}
-                  <Icon className={cn('w-4 h-4 shrink-0', text, !isActive && 'opacity-80 group-hover:opacity-100')} />
+                  <Icon className={cn('w-4 h-4 shrink-0', isActive ? 'text-brand' : text)} />
                   <span className="flex-1 min-w-0 break-keep">{getCategoryLabel(cat.label, lang)}</span>
                   <span className={cn('text-xs tabular-nums', isActive ? 'text-fg-2' : 'text-subtle')}>{count}</span>
                 </button>
@@ -86,7 +86,7 @@ export const CategorySidebar: React.FC<CategoryNavProps> = ({
               onClick={onOpenRandomModal}
               className="w-full flex items-center gap-3 h-9 pl-3 pr-2.5 rounded-lg text-sm text-left text-fg-2 hover:text-fg hover:bg-fg/[0.04] transition-colors"
             >
-              <Dices className="w-4 h-4 shrink-0 text-mint" />
+              <Dices className="w-4 h-4 shrink-0 text-muted" />
               <span className="flex-1">{isKo ? '랜덤 AI 뽑기' : 'Random pick'}</span>
             </button>
           </li>
@@ -110,9 +110,8 @@ export const CategoryChips: React.FC<Pick<CategoryNavProps, 'activeCategory' | '
     <>
       <div className="flex items-center gap-2">
         <div className="flex-1 min-w-0 overflow-x-auto no-scrollbar scroll-fade-x -ml-1">
-          <div className="flex gap-1.5 w-max py-1 pl-1 pr-6">
+          <div className="flex w-max pl-1 pr-6">
             {CATEGORIES.map((cat) => {
-              const { Icon, text } = getCategoryVisual(cat.label);
               const isActive = activeCategory === cat.label;
               return (
                 <button
@@ -121,15 +120,14 @@ export const CategoryChips: React.FC<Pick<CategoryNavProps, 'activeCategory' | '
                   onClick={() => onSelectCategory(cat.label)}
                   aria-pressed={isActive}
                   className={cn(
-                    'inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border text-sm whitespace-nowrap transition-colors',
+                    'inline-flex items-center gap-1.5 h-11 px-3 border-b-2 text-sm whitespace-nowrap transition-colors',
                     isActive
-                      ? 'bg-fg text-bg border-fg font-semibold'
-                      : 'bg-surface border-line text-fg-2 hover:text-fg hover:border-line-strong'
+                      ? 'border-accent text-fg font-semibold'
+                      : 'border-transparent text-muted hover:text-fg'
                   )}
                 >
-                  <Icon className={cn('w-3.5 h-3.5', isActive ? '' : text)} />
                   {getCategoryLabel(cat.label, lang)}
-                  <span className={cn('text-xs tabular-nums', isActive ? 'opacity-70' : 'text-subtle')}>
+                  <span className={cn('text-xs tabular-nums', isActive ? 'text-brand' : 'text-subtle')}>
                     {counts[cat.label] ?? 0}
                   </span>
                 </button>
@@ -141,7 +139,7 @@ export const CategoryChips: React.FC<Pick<CategoryNavProps, 'activeCategory' | '
           type="button"
           onClick={() => setIsSheetOpen(true)}
           aria-label={isKo ? '전체 카테고리 보기' : 'All categories'}
-          className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full border border-line bg-surface text-fg-2 hover:text-fg"
+          className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-md border border-line bg-surface text-fg-2 hover:text-fg"
         >
           <LayoutGrid className="w-4 h-4" />
         </button>
@@ -158,7 +156,7 @@ export const CategoryChips: React.FC<Pick<CategoryNavProps, 'activeCategory' | '
         <ModalBody>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {CATEGORIES.map((cat) => {
-              const { Icon, text, tint } = getCategoryVisual(cat.label);
+              const { Icon, text } = getCategoryVisual(cat.label);
               const isActive = activeCategory === cat.label;
               const desc = CATEGORY_TRANSLATIONS[cat.label];
               return (
@@ -174,9 +172,7 @@ export const CategoryChips: React.FC<Pick<CategoryNavProps, 'activeCategory' | '
                     isActive ? 'border-accent bg-accent/8' : 'border-line hover:border-line-strong hover:bg-fg/[0.03]'
                   )}
                 >
-                  <span className={cn('w-10 h-10 rounded-xl flex items-center justify-center shrink-0', tint)}>
-                    <Icon className={cn('w-5 h-5', text)} />
-                  </span>
+                  <Icon className={cn('w-5 h-5 shrink-0', isActive ? 'text-brand' : text)} />
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2">
                       <span className="text-sm font-semibold text-fg break-keep">{getCategoryLabel(cat.label, lang)}</span>
