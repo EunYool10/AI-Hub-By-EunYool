@@ -36,32 +36,19 @@ export const Hero: React.FC<HeroProps> = ({
 
   return (
     <section className="relative isolate z-20 -mt-16 pt-16">
-      {/* Backdrop (masked so the glow fades out before the section edge) */}
-      <div
-        className="absolute inset-0 -z-10 overflow-hidden pointer-events-none [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]"
-        aria-hidden="true"
-      >
-        <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_40%,transparent_100%)]" />
-        <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 w-[min(1100px,140vw)] h-[560px] rounded-full bg-accent/20 blur-[110px]" />
-      </div>
-
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-10 sm:pb-14 text-center">
         <h1 className="font-display text-[2rem] leading-[1.15] sm:text-5xl sm:leading-[1.1] font-bold tracking-[-0.03em] text-fg text-balance-ko">
           {isKo ? (
             <>
               필요한 AI를
               <br className="sm:hidden" />{' '}
-              <span className="bg-gradient-to-r from-brand via-accent to-mint bg-clip-text text-transparent rainbow-text">
-                가장 빠르게
-              </span>{' '}
+              가장 빠르게{' '}
               찾는 곳
             </>
           ) : (
             <>
               Find the right AI tool,{' '}
-              <span className="bg-gradient-to-r from-brand via-accent to-mint bg-clip-text text-transparent rainbow-text">
-                faster
-              </span>
+              faster
             </>
           )}
         </h1>
@@ -95,7 +82,7 @@ export const Hero: React.FC<HeroProps> = ({
                 onSearchChange(keyword);
                 onSubmitSearch();
               }}
-              className="h-7 px-2.5 rounded-full text-fg-2 hover:text-fg hover:bg-fg/[0.07] transition-colors"
+              className="h-8 px-2.5 rounded-md text-fg-2 underline-offset-4 hover:text-fg hover:underline transition-colors"
             >
               {keyword}
             </button>
@@ -110,7 +97,7 @@ export const Hero: React.FC<HeroProps> = ({
                 key={tool.id}
                 type="button"
                 onClick={() => onSelectTool(tool)}
-                className="inline-flex items-center gap-1.5 h-7 pl-1 pr-2.5 rounded-full border border-line bg-surface/60 text-fg-2 hover:text-fg hover:border-line-strong transition-colors"
+                className="inline-flex items-center gap-1.5 h-8 pl-1 pr-2.5 rounded-md border border-line bg-surface text-fg-2 hover:text-fg hover:border-line-strong transition-colors"
               >
                 <AIFavicon url={tool.url} name={tool.name} customIcon={tool.icon || tool.iconUrl || tool.logoUrl} className="w-5 h-5 rounded-full" />
                 <span className="max-w-[9rem] truncate">{tool.name}</span>
@@ -121,7 +108,7 @@ export const Hero: React.FC<HeroProps> = ({
               onClick={onClearRecent}
               aria-label={isKo ? '최근 본 도구 지우기' : 'Clear recently viewed'}
               title={isKo ? '최근 본 도구 지우기' : 'Clear recently viewed'}
-              className="w-7 h-7 inline-flex items-center justify-center rounded-full text-subtle hover:text-fg hover:bg-fg/[0.07] transition-colors"
+              className="w-8 h-8 inline-flex items-center justify-center rounded-md text-subtle hover:text-fg hover:bg-fg/[0.07] transition-colors"
             >
               <X className="w-3.5 h-3.5" />
             </button>

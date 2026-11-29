@@ -145,7 +145,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   const navButton =
-    'relative h-9 px-3 rounded-lg text-sm font-medium text-fg-2 hover:text-fg hover:bg-fg/[0.06] transition-colors inline-flex items-center gap-2';
+    'relative h-9 px-3 rounded-lg text-sm font-medium text-fg-2 hover:text-fg hover:bg-fg/[0.06] transition-colors inline-flex items-center gap-2 whitespace-nowrap';
 
   return (
     <>
@@ -168,7 +168,7 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <AIHubBrandLogo className="w-8 h-8" />
             <span className="flex items-baseline gap-1.5">
-              <span className="font-display text-[1.0625rem] font-bold tracking-tight text-fg rainbow-text">AI Hub</span>
+              <span className="font-display text-[1.0625rem] font-bold tracking-tight text-fg">AI Hub</span>
               <span className="hidden sm:inline text-xs font-medium text-subtle">by Yool</span>
             </span>
           </a>
@@ -199,10 +199,10 @@ export const Header: React.FC<HeaderProps> = ({
 
           <div className="flex-1" />
 
-          {/* Compact search (desktop, after hero search scrolls away) */}
+          {/* Compact search (wide screens, after hero search scrolls away); narrower screens get the search button */}
           <div
             className={cn(
-              'hidden md:block w-64 lg:w-80 transition-all duration-200',
+              'hidden lg:block w-64 xl:w-80 shrink-0 transition-all duration-200',
               showSearch ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1 pointer-events-none'
             )}
             aria-hidden={!showSearch}
@@ -227,7 +227,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Actions */}
           <div className="flex items-center gap-0.5 sm:gap-1">
-            <IconButton label={isKo ? '검색' : 'Search'} onClick={onRequestSearch} className="md:hidden">
+            <IconButton label={isKo ? '검색' : 'Search'} onClick={onRequestSearch} className="lg:hidden">
               <Search className="w-[18px] h-[18px]" />
             </IconButton>
 

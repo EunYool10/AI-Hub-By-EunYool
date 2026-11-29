@@ -1,14 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { X, Dices, ArrowUpRight, Sparkles } from 'lucide-react';
 import { AITool } from '../types';
-import { BADGES } from '../data/aiToolsData';
 import { getCategoryLabel, getToolDescription, Language, UI_TEXT } from '../lib/translations';
 import { getCategoryVisual } from '../lib/categories';
 import { cn } from '../lib/cn';
 import { AIFavicon } from './AIFavicon';
 import { Modal } from './ui/Modal';
 import { Button, IconButton, LinkButton } from './ui/Button';
-import { PriceBadge, ToolBadge } from './ui/Badges';
+import { PriceBadge } from './ui/Badges';
 
 interface RandomModalProps {
   isOpen: boolean;
@@ -45,7 +44,6 @@ export const RandomModal: React.FC<RandomModalProps> = ({ isOpen, onClose, tools
 
   if (!selectedTool) return null;
 
-  const badge = BADGES[selectedTool.id];
   const { Icon, text } = getCategoryVisual(selectedTool.category);
 
   return (
@@ -71,7 +69,6 @@ export const RandomModal: React.FC<RandomModalProps> = ({ isOpen, onClose, tools
             />
             <div className="mt-4 flex items-center gap-2">
               <h2 className="text-2xl font-bold tracking-tight text-fg">{selectedTool.name}</h2>
-              {badge && <ToolBadge badge={badge} lang={lang} />}
             </div>
             <div className="mt-2.5 flex items-center justify-center gap-1.5 flex-wrap">
               <span className="inline-flex items-center gap-1.5 h-6 px-2 rounded-md bg-fg/[0.06] text-xs font-medium text-fg-2">

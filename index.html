@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="카테고리별로 정리된 최신 AI 도구를 검색하고, 비교하고, 추천받는 AI 도구 디렉토리" />
-    <meta name="theme-color" content="#0a0a0d" />
+    <meta name="theme-color" content="#f7f8fa" />
     <title>AI Hub — by Yool</title>
     <!-- share-previews: link-preview tags are added here at build time (vite.config.ts) -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -23,7 +23,7 @@
         var root = document.documentElement;
         try {
           var s = JSON.parse(localStorage.getItem('ai_hub_global_settings') || '{}');
-          var theme = s.theme === 'light' || s.theme === 'system' ? s.theme : 'dark';
+          var theme = s.theme === 'dark' || s.theme === 'system' ? s.theme : 'light';
           if (theme === 'system') {
             theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
           }
@@ -32,7 +32,7 @@
           if (a.fontSize) root.setAttribute('data-font-size', a.fontSize);
           if (a.animations === false) root.setAttribute('data-motion', 'reduce');
         } catch (e) {
-          root.setAttribute('data-theme', 'dark');
+          root.setAttribute('data-theme', 'light');
         }
       })();
     </script>

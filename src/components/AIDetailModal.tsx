@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, Star, Copy, Check, Sparkles, Zap, Lightbulb, Users, Globe, ArrowUpRight, Link2, Shapes, ChevronRight } from 'lucide-react';
-import { AITool, BadgeInfo } from '../types';
-import { BADGES, INITIAL_AI_TOOLS, TOOL_INFO_CHECKED } from '../data/aiToolsData';
+import { AITool } from '../types';
+import { INITIAL_AI_TOOLS, TOOL_INFO_CHECKED } from '../data/aiToolsData';
 import { IS_STATIC_SITE } from '../lib/runtime';
 import { TOOL_DETAILS } from '../data/toolDetails';
 import { TOOL_DETAILS_EN } from '../data/toolDetailsEn';
@@ -11,7 +11,7 @@ import { AIFavicon } from './AIFavicon';
 import { cn } from '../lib/cn';
 import { Modal, ModalBody, ModalFooter } from './ui/Modal';
 import { IconButton, LinkButton } from './ui/Button';
-import { PriceBadge, ToolBadge } from './ui/Badges';
+import { PriceBadge } from './ui/Badges';
 
 interface AIDetailModalProps {
   tool: AITool | null;
@@ -48,7 +48,6 @@ export const AIDetailModal: React.FC<AIDetailModalProps> = ({
 
   const currentLang: Language = (lang || 'ko') as Language;
   const isKo = currentLang === 'ko';
-  const badge: BadgeInfo | undefined = BADGES[tool.id];
   const { Icon: CategoryIcon, text: categoryText } = getCategoryVisual(tool.category);
 
   const coreDesc = getToolDescription(tool, currentLang);
@@ -145,7 +144,6 @@ export const AIDetailModal: React.FC<AIDetailModalProps> = ({
               <h2 id="tool-detail-title" className="text-xl sm:text-2xl font-bold tracking-tight text-fg leading-tight break-words">
                 {tool.name}
               </h2>
-              {badge && <ToolBadge badge={badge} lang={currentLang} />}
             </div>
             <p className="mt-1.5 text-sm sm:text-[0.9375rem] text-muted leading-relaxed">{extraDetails.tagline || coreDesc}</p>
           </div>
