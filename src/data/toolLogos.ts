@@ -82,7 +82,7 @@ export const TOOL_LOGOS: Record<string, string> = {
   'speechify.com': 'speechify.com.png',
   'spellbook.com': 'spellbook.com.png',
   'stability.ai': 'stability.ai.png',
-  'stitch.withgoogle.com': 'stitch.withgoogle.com.png',
+  'stitch.google.com': 'stitch.withgoogle.com.png',
   'suno.com': 'suno.com.png',
   'surfer.ai': 'surfer.ai.png',
   'synthesia.io': 'synthesia.io.png',
