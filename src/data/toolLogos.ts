@@ -5,6 +5,7 @@ export const TOOL_LOGOS: Record<string, string> = {
   'adobe.com': 'adobe.com.png',
   'agpt.co': 'agpt.co.png',
   'alpha-sense.com': 'alpha-sense.com.png',
+  'autogrowos.com': 'autogrowos.com.svg',
   'beautiful.ai': 'beautiful.ai.png',
   'bfl.ai': 'bfl.ai.svg',
   'bito.ai': 'bito.ai.png',

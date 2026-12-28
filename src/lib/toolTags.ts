@@ -328,6 +328,10 @@ const CURATED_TOOL_TAGS: Record<string, FeatureTags> = {
     ko: ['키워드 클러스터링', '경쟁사 분석', 'SEO 마케팅'],
     en: ['Keyword Clustering', 'Competitor Analysis', 'SEO Suite'],
   },
+  'AutoGrow OS': {
+    ko: ['SEO·GEO 추적', 'AI 답변 브랜드 노출', '키워드·경쟁사 분석'],
+    en: ['SEO & GEO Tracking', 'AI Answer Visibility', 'Keyword & Competitor Analysis'],
+  },
   'Murf AI': {
     ko: ['광고 내레이션', '200+ 자연스러운 음성', '오디오북'],
     en: ['Ad Narration', '200+ Natural Voices', 'Audiobooks'],
