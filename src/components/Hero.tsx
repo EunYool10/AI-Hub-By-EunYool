@@ -36,27 +36,15 @@ export const Hero: React.FC<HeroProps> = ({
 
   return (
     <section className="relative isolate z-20 -mt-16 pt-16">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-10 sm:pb-14 text-center">
-        <h1 className="font-display text-[2rem] leading-[1.15] sm:text-5xl sm:leading-[1.1] font-bold tracking-[-0.03em] text-fg text-balance-ko">
-          {isKo ? (
-            <>
-              필요한 AI를
-              <br className="sm:hidden" />{' '}
-              가장 빠르게{' '}
-              찾는 곳
-            </>
-          ) : (
-            <>
-              Find the right AI tool,{' '}
-              faster
-            </>
-          )}
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-8 sm:pb-10 text-center">
+        <h1 className="font-display text-[2rem] leading-[1.15] sm:text-4xl sm:leading-[1.2] font-bold tracking-[-0.03em] text-fg text-balance-ko">
+          {isKo ? 'AI 도구 찾기' : 'AI tool directory'}
         </h1>
 
         <p className="mt-4 text-[0.9375rem] sm:text-lg text-muted leading-relaxed text-balance-ko">
           {isKo
-            ? '글쓰기·디자인·영상·개발까지, 분야별로 엄선한 AI 도구를 검색하고 비교해 보세요.'
-            : 'Writing, design, video, code — search and compare hand-picked AI tools by category.'}
+            ? '글쓰기, 디자인, 영상, 개발 등 분야별 도구의 기능과 가격을 비교해 보세요.'
+            : 'Browse tools by category and compare features and pricing.'}
         </p>
 
         <div ref={searchAnchorRef} className="mt-7 sm:mt-8">

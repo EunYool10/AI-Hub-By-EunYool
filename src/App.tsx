@@ -25,7 +25,6 @@ import { getSimilarTools } from './lib/toolTags';
 import { deleteAccount, finishKakaoLogin, listNotices, loadBookmarks, saveBookmarks, signOutHub, watchSession } from './lib/firebase';
 import { LoginModal } from './components/LoginModal';
 import { TermsModal, TermsTab } from './components/TermsModal';
-import { OtherAppsModal } from './components/OtherAppsModal';
 import { SettingsModal } from './components/SettingsModal';
 import { CATEGORIES, currentCategory } from './lib/categories';
 import { getCategoryLabel } from './lib/translations';
@@ -94,7 +93,6 @@ export default function App() {
   const [isAdminConsoleActive, setIsAdminConsoleActive] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [termsTab, setTermsTab] = useState<TermsTab | null>(null);
-  const [isOtherAppsOpen, setIsOtherAppsOpen] = useState(false);
   const [isHubAdminOpen, setIsHubAdminOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isAdminViewEnabled, setIsAdminViewEnabled] = useState(false);
@@ -708,7 +706,6 @@ export default function App() {
         }
         onOpenAdminCenter={() => (IS_STATIC_SITE ? setIsHubAdminOpen(true) : setIsAdminModalOpen(true))}
         onOpenAdminConsole={IS_STATIC_SITE ? undefined : () => setIsAdminConsoleActive(true)}
-        onOpenOtherApps={() => setIsOtherAppsOpen(true)}
         onLogout={handleLogout}
         onOpenSettings={openSettings}
         hasNotices={notices.length > 0}
@@ -979,7 +976,6 @@ export default function App() {
         onOpenRandomModal={() => setIsRandomModalOpen(true)}
         onOpenSettings={openSettings}
         onOpenTerms={setTermsTab}
-        onOpenOtherApps={() => setIsOtherAppsOpen(true)}
         lang={lang}
       />
 
@@ -992,7 +988,6 @@ export default function App() {
         bookmarksInAccount={IS_STATIC_SITE && Boolean(currentUser)}
         onDeleteAccount={IS_STATIC_SITE && currentUser ? deleteAccount : undefined}
       />
-      <OtherAppsModal isOpen={isOtherAppsOpen} onClose={() => setIsOtherAppsOpen(false)} lang={lang} />
       <TermsModal isOpen={termsTab !== null} tab={termsTab || 'terms'} onTabChange={setTermsTab} onClose={() => setTermsTab(null)} lang={lang} />
       {IS_STATIC_SITE && (
         <>

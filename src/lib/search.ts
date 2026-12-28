@@ -44,7 +44,7 @@ export function categoriesForQuery(query: string): Map<string, number> {
 }
 
 function fieldsOf(tool: AITool): string[] {
-  return [tool.name, tool.description, tool.descriptionEn, ...(tool.tags || []), tool.category, getCategoryLabel(tool.category, 'en')]
+  return [tool.name, tool.description, tool.descriptionEn, ...(tool.tags || []), ...(tool.searchKeywords || []), tool.category, getCategoryLabel(tool.category, 'en')]
     .filter(Boolean)
     .map((f) => String(f).toLowerCase());
 }

@@ -9,7 +9,6 @@ interface FooterProps {
   onOpenRandomModal?: () => void;
   onOpenSettings?: () => void;
   onOpenTerms?: (tab: 'terms' | 'policy' | 'privacy') => void;
-  onOpenOtherApps?: () => void;
   lang?: Language;
 }
 
@@ -19,7 +18,6 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenRandomModal,
   onOpenSettings,
   onOpenTerms,
-  onOpenOtherApps,
   lang = 'ko',
 }) => {
   const isKo = lang === 'ko';
@@ -58,11 +56,6 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button type="button" onClick={onOpenSettings} className={link}>
                   {UI_TEXT.settings.title[lang]}
-                </button>
-              </li>
-              <li>
-                <button type="button" onClick={onOpenOtherApps} className={link}>
-                  {isKo ? '개발자의 다른 앱' : 'More apps by the developer'}
                 </button>
               </li>
             </ul>

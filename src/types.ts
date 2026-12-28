@@ -31,6 +31,9 @@ export interface AITool {
   descriptionEn?: string;
   url: string;
   price: PriceType | string;
+  priceNote?: string;
+  priceNoteEn?: string;
+  searchKeywords?: string[];
   tags?: string[];
   icon?: string;
   iconUrl?: string;

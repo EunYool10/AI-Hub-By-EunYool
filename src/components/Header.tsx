@@ -16,7 +16,6 @@ import {
   Languages,
   X,
   ChevronRight,
-  LayoutGrid,
 } from 'lucide-react';
 import { UserProfile } from '../types';
 import { UI_TEXT } from '../lib/translations';
@@ -36,7 +35,6 @@ interface HeaderProps {
   onToggleLang: () => void;
   onOpenNoticeModal: () => void;
   onOpenInquiryModal: () => void;
-  onOpenOtherApps: () => void;
   /** Left out on the static site, where there is no server to sign in against. */
   onOpenGoogleLogin?: () => void;
   onOpenProfileModal?: () => void;
@@ -77,7 +75,6 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleLang,
   onOpenNoticeModal,
   onOpenInquiryModal,
-  onOpenOtherApps,
   onOpenGoogleLogin,
   onOpenProfileModal,
   onOpenAdminCenter,
@@ -152,7 +149,7 @@ export const Header: React.FC<HeaderProps> = ({
       <header
         className={cn(
           'sticky top-0 z-50 border-b transition-[background-color,border-color] duration-200',
-          isScrolled ? 'bg-bg/80 backdrop-blur-xl border-line' : 'bg-bg/0 border-transparent'
+          isScrolled ? 'bg-bg/95 backdrop-blur-md border-line' : 'bg-bg border-line'
         )}
       >
         <div className="max-w-[1400px] mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center gap-2 sm:gap-3">
@@ -173,13 +170,6 @@ export const Header: React.FC<HeaderProps> = ({
             </span>
           </a>
 
-          {currentUser?.isAdmin && (
-            <span className="hidden sm:inline-flex items-center gap-1 h-6 px-2 rounded-full bg-amber-400/12 border border-amber-400/30 text-amber-300 text-[0.6875rem] font-bold tracking-wide">
-              <Crown className="w-3 h-3" />
-              ADMIN
-            </span>
-          )}
-
           {/* Primary nav */}
           <nav className="hidden md:flex items-center gap-0.5 ml-2" aria-label={isKo ? '주요 메뉴' : 'Primary'}>
             <button type="button" onClick={onOpenNoticeModal} className={navButton}>
@@ -190,10 +180,6 @@ export const Header: React.FC<HeaderProps> = ({
             <button type="button" onClick={onOpenInquiryModal} className={navButton}>
               <MessageSquare className="w-4 h-4 text-muted" />
               {UI_TEXT.header.inquiry[lang]}
-            </button>
-            <button type="button" onClick={onOpenOtherApps} className={navButton}>
-              <LayoutGrid className="w-4 h-4 text-muted" />
-              {isKo ? '다른 앱' : 'More apps'}
             </button>
           </nav>
 
@@ -297,14 +283,6 @@ export const Header: React.FC<HeaderProps> = ({
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
                           <p className="text-sm font-semibold text-fg truncate">{displayName}</p>
-                          <span
-                            className={cn(
-                              'shrink-0 px-1.5 py-px rounded text-[0.625rem] font-bold tracking-wide',
-                              currentUser.isAdmin ? 'bg-amber-400/15 text-amber-300' : 'bg-fg/[0.07] text-muted'
-                            )}
-                          >
-                            {currentUser.isAdmin ? 'ADMIN' : 'USER'}
-                          </span>
                         </div>
                         <p className="text-xs text-muted truncate mt-0.5">{currentUser.email}</p>
                       </div>
@@ -364,7 +342,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Reading progress */}
         <div
-          className="absolute left-0 bottom-0 h-[2px] bg-accent rainbow-accent-bg transition-[width] duration-75 ease-linear"
+          className="absolute left-0 bottom-0 h-[2px] bg-accent transition-[width] duration-75 ease-linear"
           style={{ width: `${scrollProgress}%` }}
           aria-hidden="true"
         />
@@ -407,9 +385,6 @@ export const Header: React.FC<HeaderProps> = ({
             </SheetItem>
             <SheetItem icon={<MessageSquare className="w-[18px] h-[18px]" />} onClick={runAndClose(onOpenInquiryModal)}>
               {UI_TEXT.header.inquiry[lang]}
-            </SheetItem>
-            <SheetItem icon={<LayoutGrid className="w-[18px] h-[18px]" />} onClick={runAndClose(onOpenOtherApps)}>
-              {isKo ? '개발자의 다른 앱' : 'More apps by the developer'}
             </SheetItem>
             {onOpenSettings && (
               <SheetItem icon={<Settings className="w-[18px] h-[18px]" />} onClick={runAndClose(onOpenSettings)}>

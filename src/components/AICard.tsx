@@ -35,8 +35,7 @@ export const AICard: React.FC<AICardProps> = ({
   return (
     <article
       data-tool-card
-      className="group relative flex flex-col h-full p-5 rounded-2xl border border-line bg-surface transition-[border-color,box-shadow] duration-150 hover:border-line-strong hover:shadow-card animate-in fade-in slide-in-from-bottom-2"
-      style={{ animationDelay: `${Math.min(index, 12) * 25}ms` }}
+      className="group relative flex flex-col h-full p-5 rounded-2xl border border-line bg-surface transition-colors duration-150 hover:border-line-strong"
     >
       <div className="flex items-start gap-3.5">
         <AIFavicon

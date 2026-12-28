@@ -169,6 +169,15 @@ export const AIDetailModal: React.FC<AIDetailModalProps> = ({
           <p className="text-[0.9375rem] leading-relaxed text-fg-2">{coreDesc}</p>
         )}
 
+        {tool.priceNote && (
+          <section className="border-y border-line py-4">
+            <h3 className={sectionTitle}>{UI_TEXT.modal.priceInfo[currentLang]}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-fg-2">
+              {currentLang === 'en' ? tool.priceNoteEn || tool.priceNote : tool.priceNote}
+            </p>
+          </section>
+        )}
+
         {hasHighlights && (
           <section>
             <h3 className={sectionTitle}>

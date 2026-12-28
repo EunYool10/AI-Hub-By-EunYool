@@ -492,11 +492,11 @@ export const TOOL_DETAILS_EN: Record<number, ToolDetail> = {
     'Keyword research|Competitor analysis|Website improvements',
     'Start with the keywords that already work for your competitors.',
     'Marketers|SEO specialists'),
-  125: d('SEO and GEO tracker for Google rankings and AI answer recommendations',
-    'Keyword research and Google ranking tracking|See which brands AI answers recommend and which pages they cite|Competitor comparison, page audits, backlink and comparison-article checks',
-    'Auditing your site\'s search visibility|Checking whether AI answers mention your brand|Improving pages where competitors rank ahead',
-    'Free during beta with no credit card; daily limits are 15 AI search checks, 15 Google rank checks and 20 page audits. The workspace is in English or Chinese, and research focuses on the US English market.',
-    'Site owners growing search traffic|Marketers|Agencies'),
+  125: d('A marketing tool for checking brand mentions and citations in AI answers',
+    'See brands mentioned in product comparisons|Open links to cited review pages|Check backlinks',
+    'Review brand visibility in AI answers|Investigate cited reviews and backlinks',
+    '',
+    'Marketers|Brand and SEO teams'),
 
   // Agents & Automation
   24: d('A general-purpose AI agent that plans and finishes tasks from one goal',
