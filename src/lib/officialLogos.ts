@@ -140,6 +140,7 @@ export const OFFICIAL_BRAND_REGISTRY: Record<string, { slug?: string; officialUr
   'descript': { slug: 'descript', domain: 'descript.com' },
   'synthflow ai': { domain: 'synthflow.ai' },
   'semrush ai': { slug: 'semrush', domain: 'semrush.com' },
+  'autogrow os': { domain: 'autogrowos.com' },
   'murf ai': { domain: 'murf.ai' },
 
   // 9. Research & Academia

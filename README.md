@@ -1,6 +1,6 @@
 # AI Hub
 
-글쓰기, 디자인, 영상, 개발까지 분야별로 고른 AI 도구를 하고 싶은 일로 검색하고 비교하는 곳이에요. 도구 102개가 17개 분야로 나뉘어 있고, 도구마다 하는 일과 가격, 공식 사이트 주소가 있어요. 한국어와 영어로 볼 수 있어요.
+글쓰기, 디자인, 영상, 개발까지 분야별로 고른 AI 도구를 하고 싶은 일로 검색하고 비교하는 곳이에요. 도구 103개가 17개 분야로 나뉘어 있고, 도구마다 하는 일과 가격, 공식 사이트 주소가 있어요. 한국어와 영어로 볼 수 있어요.
 
 **[바로가기](https://eunyool10.github.io/AI-Hub-By-EunYool/)** · [안드로이드 앱 받기](https://eunyool10.github.io/DevelopmentSpecification/apk/aihub.apk) · [개발 명세서](https://eunyool10.github.io/DevelopmentSpecification/aihub.html) · [보안 정책](SECURITY.md)
 
